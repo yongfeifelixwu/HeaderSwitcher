@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>HeaderSwitcher</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header class="top">
+        <div class="brand">
+            <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="1" y="1" width="30" height="30" rx="8.5" fill="url(#g)"/>
+                <text x="16" y="21.6" text-anchor="middle" fill="#fff" font-size="16.5"
+                      font-weight="700" letter-spacing="-0.7"
+                      font-family="-apple-system, 'Helvetica Neue', Helvetica, sans-serif">SH</text>
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#5B54F0"/>
+                        <stop offset="0.6" stop-color="#4F46E5"/>
+                        <stop offset="1" stop-color="#0A86D8"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="brand-text">
+                <strong>HeaderSwitcher</strong>
+                <span id="tagline" class="tagline"></span>
+            </div>
+        </div>
+
+        <div class="lang-switch" role="group" id="langSwitch">
+            <button type="button" data-lang="zh">中</button>
+            <button type="button" data-lang="en">EN</button>
+        </div>
+    </header>
+
+    <section class="toolbar">
+        <button type="button" class="power" id="powerToggle" role="switch" aria-checked="true">
+            <span class="power-track"><span class="power-knob"></span></span>
+            <span class="power-label" id="powerLabel"></span>
+        </button>
+
+        <div class="profile-group">
+            <select id="profileSelect" class="profile-select" aria-label="Profile"></select>
+            <button type="button" class="icon-btn" id="newProfile" title="">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor"
+                          stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button type="button" class="icon-btn" id="renameProfile" title="">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M10.6 3.2 12.8 5.4 6.3 11.9l-2.9.7.7-2.9 6.5-6.5Z"
+                          fill="none" stroke="currentColor" stroke-width="1.4"
+                          stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <button type="button" class="icon-btn" id="deleteProfile" title="">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4.5 4.5v7.2c0 .7.6 1.3 1.3 1.3h4.4c.7 0 1.3-.6 1.3-1.3V4.5M3 4.5h10M6.4 4.5V3.2h3.2v1.3"
+                          fill="none" stroke="currentColor" stroke-width="1.4"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <div class="confirm-bar" id="confirmBar" hidden>
+        <span class="confirm-text" id="confirmText"></span>
+        <button type="button" class="ghost-btn" id="confirmCancel"></button>
+        <button type="button" class="danger-btn" id="confirmDelete"></button>
+    </div>
+
+    <nav class="tabs" id="tabs" role="tablist">
+        <button type="button" data-tab="request" role="tab"></button>
+        <button type="button" data-tab="response" role="tab"></button>
+        <button type="button" data-tab="redirect" role="tab"></button>
+        <button type="button" data-tab="filter" role="tab"></button>
+    </nav>
+
+    <main class="pane" id="pane"></main>
+
+    <footer class="bottom">
+        <button type="button" class="add-btn" id="addRow"></button>
+        <span class="status" id="status"></span>
+        <div class="io">
+            <button type="button" class="ghost-btn" id="importBtn"></button>
+            <button type="button" class="ghost-btn" id="exportBtn"></button>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden>
+
+    <script src="i18n.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Disabled state: brand glyph only, muted grey, no tile -->
+  <defs>
+    <linearGradient id="mute" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A7ACB6"/>
+      <stop offset="1" stop-color="#8A8F9A"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#mute)" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700">
+    <text x="512" y="700" text-anchor="middle" font-size="640" letter-spacing="-20">SH</text>
+  </g>
+</svg>
